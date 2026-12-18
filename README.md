@@ -41,3 +41,11 @@ npm run test:e2e
 ```
 
 The dev server starts automatically (or is reused if it is already running on port 5173).
+
+## Deploy to GitHub Pages
+
+The app is deployed to https://fjflala.github.io/once-upon-a-prompt/ by `.github/workflows/deploy.yml`.
+
+One-time setup: in the GitHub repo go to **Settings > Pages > Build and deployment > Source** and choose **GitHub Actions**. After that, every push to `main` lints, builds and deploys the site.
+
+The workflow sets `VITE_BASE=/once-upon-a-prompt/` (see `vite.config.ts`); locally the base stays `/`. Chrome's built-in language model needs a compatible Chromium browser and a secure context, which HTTPS on GitHub Pages provides.
