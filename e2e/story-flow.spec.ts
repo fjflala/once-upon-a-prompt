@@ -187,3 +187,16 @@ test("saved story can be downloaded as PDF from the drawer", async ({ page }) =>
   await expect(page.locator("#print-story")).toContainText("First part: the lighthouse keeper");
   await expect(page.locator("#print-story").getByRole("heading", { level: 1 })).toHaveText("The Keeper and the Door");
 });
+
+test("document title follows the UI language", async ({ page }) => {
+  await expect(page).toHaveTitle("Once upon a prompt");
+
+  await page.getByRole("button", { name: "Change language" }).click();
+  await page.getByRole("button", { name: "Español" }).click();
+  await expect(page).toHaveTitle("Érase una vez un prompt");
+
+  // The menu button is now labelled in Spanish.
+  await page.getByRole("button", { name: "Cambiar idioma" }).click();
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(page).toHaveTitle("Once upon a prompt");
+});

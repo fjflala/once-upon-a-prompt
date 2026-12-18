@@ -32,6 +32,7 @@ export function detectLanguage(): Language {
 
 const en = {
   title: "Choose your own adventure",
+  documentTitle: "Once upon a prompt",
   tagline: "Interactive stories written by an AI that lives in your browser. You decide what happens next.",
   start: "Start",
   starting: "Getting ready…",
@@ -112,6 +113,7 @@ export const DICTIONARY: Record<Language, Record<TranslationKey, string>> = {
   en,
   es: {
     title: "Elige tu propia aventura",
+    documentTitle: "Érase una vez un prompt",
     tagline: "Historias interactivas escritas por una IA que vive en tu navegador. Tú decides qué pasa después.",
     start: "Empezar",
     starting: "Preparando…",

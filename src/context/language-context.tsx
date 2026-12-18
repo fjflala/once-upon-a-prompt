@@ -46,6 +46,7 @@ export function LanguageProvider({ children }: PropsWithChildren) {
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.title = DICTIONARY[language].documentTitle;
   }, [language]);
 
   // Keep several tabs in sync.
